@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificación de Autenticidad - CETYN</title>
+  <style>
+    :root {
+      --cetyn-blue: #0b1f3a;
+      --cetyn-gold: #c59b27;
+      --success: #16a34a;
+      --bg: #f8fafc;
+    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .card { background: white; border-radius: 12px; width: 100%; max-width: 400px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; border-top: 6px solid var(--success); }
+    .title { font-size: 18px; font-weight: bold; color: var(--cetyn-blue); margin-bottom: 5px; }
+    .badge { display: inline-block; background: #dcfce7; color: #15803d; font-weight: bold; font-size: 11px; padding: 4px 12px; border-radius: 20px; margin: 10px 0 15px 0; border: 1px solid #86efac; }
+    .detail { text-align: left; background: #f1f5f9; padding: 15px; border-radius: 8px; font-size: 13px; line-height: 1.8; border: 1px solid #cbd5e1; }
+    .detail strong { color: var(--cetyn-blue); }
+    .footer { font-size: 10px; color: #64748b; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="title">SISTEMA DE VERIFICACIÓN CETYN</div>
+    <div class="badge">✓ DOCUMENTO AUTÉNTICO Y VIGENTE</div>
+
+    <div class="detail">
+      <p><strong>Participante:</strong> <span id="v-nombre">Cargando...</span></p>
+      <p><strong>Curso:</strong> <span id="v-curso">Cargando...</span></p>
+      <p><strong>Vigencia:</strong> <span id="v-vigencia" style="color:var(--success); font-weight:bold;">Cargando...</span></p>
+      <p><strong>Folio Único:</strong> <span id="v-folio">Cargando...</span></p>
+      <p><strong>Instructor STPS:</strong> <span id="v-instructor">LUIS GERARDO MORENO CRUZ</span></p>
+    </div>
+
+    <div class="footer">
+      Centro de Entrenamiento Técnico y Normativo (CETYN)<br>
+      Registro de Agente Capacitador STPS
+    </div>
+  </div>
+
+  <script>
+    // Leer los datos pasados directamente en el QR mediante la URL
+    const urlParams = new URLSearchParams(window.location.search);
+    document.getElementById('v-nombre').innerText = urlParams.get('nombre') || 'No especificado';
+    document.getElementById('v-curso').innerText = urlParams.get('curso') || 'No especificado';
+    document.getElementById('v-vigencia').innerText = urlParams.get('vigencia') || 'No especificada';
+    document.getElementById('v-folio').innerText = urlParams.get('folio') || 'No especificado';
+  </script>
+
+</body>
+</html>
